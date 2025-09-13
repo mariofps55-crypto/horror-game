@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Decifre Antes Que Ela Chegue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nosifer&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #000;
+      color: #ccc;
+      font-family: 'Nosifer', cursive;
+      text-align: center;
+      padding: 50px;
+      cursor: url('https://cur.cursors-4u.net/cursors/cur-11/cur1032.cur'), auto;
+    }
+    h1, h2 {
+      color: #ff0000;
+      text-shadow: 0 0 10px #ff0000;
+    }
+    #introVideo, #intro, #game, #scare, #end {
+      display: none;
+    }
+    .question {
+      margin: 30px 0;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      width: 80%;
+      background-color: #111;
+      color: #fff;
+      border: 1px solid #ff0000;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #111;
+      color: #fff;
+      border: 2px solid #ff0000;
+      cursor: pointer;
+      font-family: 'Nosifer', cursive;
+      margin-top: 20px;
+    }
+    #scare img {
+      width: 100%;
+      max-width: 500px;
+      animation: glitch 0.3s infinite;
+    }
+    @keyframes glitch {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 2px); }
+      50% { transform: translate(2px, -2px); }
+      75% { transform: translate(-1px, 1px); }
+      100% { transform: translate(0, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎥 Vídeo de Introdução -->
+  <div id="introVideo">
+    <video id="videoIntro" width="100%" autoplay muted>
+      <source src="intro.mp4" type="video/mp4">
+      Seu navegador não suporta vídeo.
+    </video>
+    <button onclick="startGameFromVideo()">Continuar</button>
+  </div>
+
+  <!-- 🕯️ Introdução do Jogo -->
+  <div id="intro">
+    <h1>Decifre Antes Que Ela Chegue</h1>
+    <p>Você encontrou um diário enterrado na floresta. A entidade acorda em 60 segundos...</p>
+    <button onclick="startGame()">Começar</button>
+  </div>
+
+  <!-- 🧩 Jogo Interativo -->
+  <div id="game">
+    <div class="question" id="q1">
+      <p>🔐 Desembaralhe: <strong>EALH EHTC EHT NMEON</strong></p>
+      <input type="text" id="a1" placeholder="Digite a frase correta">
+      <button onclick="checkAnswer1()">Enviar</button>
+    </div>
+
+    <div class="question" id="q2" style="display:none;">
+      <p>🪄 Qual objeto sela o poço?</p>
+      <button onclick="checkAnswer2('vela')">Vela</button>
+      <button onclick="checkAnswer2('espelho')">Espelho</button>
+      <button onclick="checkAnswer2('corda')">Corda</button>
+    </div>
+
+    <div class="question" id="q3" style="display:none;">
+      <p>🔊 O que ela está dizendo?</p>
+      <input type="text" id="a3" placeholder="Digite a frase ouvida">
+      <button onclick="checkAnswer3()">Enviar</button>
+    </div>
+  </div>
+
+  <!-- 💀 Jump Scare -->
+  <div id="scare">
+    <h2>💀 Ela está solta.</h2>
+    <img src="aparicao-no-poco.jpg" alt="Entidade assustadora">
+    <audio id="scream">
+      <source src="monster-scream-aggressive.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <!-- 🧠 Tela de Encerramento -->
+  <div id="end">
+    <h2>🧠 Você sobreviveu... por enquanto.</h2>
+    <p>Compartilhe seu resultado nos Stories e desafie seus amigos:</p>
+    <p><strong>Você escapou da entidade?</strong></p>
+    <p>Use as hashtags: <code>#ElaMeViu</code> ou <code>#EuSobrevivi</code></p>
+    <br>
+    <p>👤 Criado por <strong>Professor Lucas</strong></p>
+    <br>
+    <button onclick="location.reload()">Jogar novamente</button>
+  </div>
+
+  <!-- 🔧 Scripts -->
+  <script>
+    window.onload = function() {
+      document.getElementById('introVideo').style.display = 'block';
+    }
+
+    function startGameFromVideo() {
+      document.getElementById('introVideo').style.display = 'none';
+      document.getElementById('intro').style.display = 'block';
+    }
+
+    function startGame() {
+      document.getElementById('intro').style.display = 'none';
+      document.getElementById('game').style.display = 'block';
+    }
+
+    function checkAnswer1() {
+      const answer = document.getElementById('a1').value.toLowerCase().trim();
+      if (answer === 'ela tem o nome') {
+        document.getElementById('q1').style.display = 'none';
+        document.getElementById('q2').style.display = 'block';
+      } else {
+        triggerScare();
+      }
+    }
+
+    function checkAnswer2(choice) {
+      if (choice === 'espelho') {
+        document.getElementById('q2').style.display = 'none';
+        document.getElementById('q3').style.display = 'block';
+      } else {
+        triggerScare();
+      }
+    }
+
+    function checkAnswer3() {
+      const answer = document.getElementById('a3').value.toLowerCase().trim();
+      if (answer === 'ela está atrás de você') {
+        document.getElementById('game').style.display = 'none';
+        document.getElementById('end').style.display = 'block';
+      } else {
+        triggerScare();
+      }
+    }
+
+    function triggerScare() {
+      document.body.style.backgroundColor = '#111';
+      document.body.style.animation = 'glitch 0.2s infinite';
+      document.getElementById('game').style.display = 'none';
+      document.getElementById('scare').style.display = 'block';
+      document.getElementById('scream').play();
+      setTimeout(() => {
+        document.getElementById('scare').style.display = 'none';
+        document.getElementById('end').style.display = 'block';
+      }, 4000);
+    }
+  </script>
+
+</body>
+</html>
